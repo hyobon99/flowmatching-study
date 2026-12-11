@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>강의노트 — 플로우 매칭(FM) 개념 학습</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<nav id="nav"><div class="inner"><a href="./">학습 계획</a><a href="notes.html" aria-current="page">강의노트</a></div></nav>
+
+<div id="toolbar" role="toolbar" aria-label="편집 도구">
+  <button type="button" data-cmd="bold" title="굵게 (Ctrl+B)"><b>가</b></button>
+  <button type="button" data-cmd="italic" title="기울임 (Ctrl+I)"><i>가</i></button>
+  <button type="button" data-cmd="underline" title="밑줄 (Ctrl+U)"><u>가</u></button>
+  <button type="button" data-act="mark" title="형광펜"><mark>가</mark></button>
+  <button type="button" data-act="link" title="링크 넣기/바꾸기">🔗 링크</button>
+  <button type="button" data-cmd="unlink" title="링크 해제">링크 해제</button>
+  <span class="sep"></span>
+  <button type="button" data-cmd="insertUnorderedList" title="글머리 기호 목록">• 목록</button>
+  <button type="button" data-act="rowAdd" title="커서가 있는 행 아래에 새 행 추가">＋ 행</button>
+  <button type="button" data-act="rowDel" title="커서가 있는 행 삭제">－ 행</button>
+  <span class="sep"></span>
+  <button type="button" data-cmd="undo" title="실행 취소 (Ctrl+Z)">↶</button>
+  <button type="button" data-cmd="redo" title="다시 실행 (Ctrl+Y)">↷</button>
+  <span class="grow"></span>
+  <span id="status" aria-live="polite"></span>
+  <button type="button" data-act="download" title="편집한 내용을 index.html 파일로 내려받기">⬇ HTML 저장</button>
+  <button type="button" data-act="github" class="primary" title="편집한 내용을 GitHub 저장소에 바로 반영">GitHub에 게시</button>
+  <button type="button" data-act="revert" title="편집 내용을 버리고 처음 상태로">되돌리기</button>
+  <button type="button" data-act="done">편집 종료</button>
+</div>
+
+<div id="restoreBar">저장하지 않은 편집 내용이 이 브라우저에 남아 있습니다.
+  <button type="button" id="restoreYes">불러오기</button><button type="button" id="restoreNo">버리기</button>
+</div>
+
+<main id="doc">
+<h1>강의노트 — An Introduction to Flow Matching and Diffusion Models</h1>
+<p class="subtitle">MIT 6.S184: Generative AI With Stochastic Differential Equations, 2026 · Peter Holderrieth, Ezra Erives · 84쪽</p>
+<p class="source">이 세미나의 기본 교재입니다. 저작권은 저자에게 있으므로 파일을 이 사이트에 복사해 두지 않고, <a href="https://diffusion.csail.mit.edu/2026/">MIT 강의 사이트</a>의 <a href="https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf">원본 PDF</a>를 그대로 불러와 보여 줍니다. 아래 차례에서 제목을 누르면 해당 쪽이 열립니다.</p>
+
+<h2>□ 차례 (세미나 회차 대응)</h2>
+<div class="table-wrap">
+<table class="toc">
+<thead>
+<tr><th>장</th><th>제목</th><th class="pg">쪽</th><th class="pg">세미나</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td><a href="https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf#page=3"><strong>Introduction — 개요, 생성 = 표본 추출</strong></a></td><td class="pg">3</td><td class="pg">1회</td></tr>
+<tr><td>2</td><td><a href="https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf#page=7"><strong>Flow and Diffusion Models — 흐름 모형과 확산 모형</strong></a></td><td class="pg">7</td><td class="pg">1회</td></tr>
+<tr class="sub"><td>2.1</td><td><a href="https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf#page=7">Flow Models</a></td><td class="pg">7</td><td class="pg"></td></tr>
+<tr class="sub"><td>2.2</td><td><a href="https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf#page=10">Diffusion Models</a></td><td class="pg">10</td><td class="pg"></td></tr>
+<tr><td>3</td><td><a href="https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf#page=14"><strong>Flow Matching — 플로우 매칭</strong></a></td><td class="pg">14</td><td class="pg">2 · 3회</td></tr>
+<tr class="sub"><td>3.1</td><td><a href="https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf#page=14">Conditional and Marginal Probability Path</a></td><td class="pg">14</td><td class="pg">2회</td></tr>
+<tr class="sub"><td>3.2</td><td><a href="https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf#page=16">Conditional and Marginal Vector Fields</a></td><td class="pg">16</td><td class="pg">2회</td></tr>
+<tr class="sub"><td>3.3</td><td><a href="https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf#page=19">Learning the Marginal Vector Field</a></td><td class="pg">19</td><td class="pg">3회</td></tr>
+<tr><td>4</td><td><a href="https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf#page=25"><strong>Score Functions and Score Matching — score와 score matching</strong></a></td><td class="pg">25</td><td class="pg">5회</td></tr>
+<tr class="sub"><td>4.1</td><td><a href="https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf#page=25">Conditional and Marginal Score Functions</a></td><td class="pg">25</td><td class="pg"></td></tr>
+<tr class="sub"><td>4.2</td><td><a href="https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf#page=27">Sampling with SDEs</a></td><td class="pg">27</td><td class="pg"></td></tr>
+<tr class="sub"><td>4.3</td><td><a href="https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf#page=31">Score Matching</a></td><td class="pg">31</td><td class="pg"></td></tr>
+<tr><td>5</td><td><a href="https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf#page=34"><strong>Guidance: How To Condition on a Prompt — 가이던스</strong></a></td><td class="pg">34</td><td class="pg">6회</td></tr>
+<tr class="sub"><td>5.1</td><td><a href="https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf#page=34">Vanilla Guidance</a></td><td class="pg">34</td><td class="pg"></td></tr>
+<tr class="sub"><td>5.2</td><td><a href="https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf#page=35">Classifier-Free Guidance</a></td><td class="pg">35</td><td class="pg"></td></tr>
+<tr><td>6</td><td><a href="https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf#page=41"><strong>Building Large-Scale Image or Video Generators — 대규모 생성기</strong></a></td><td class="pg">41</td><td class="pg"></td></tr>
+<tr class="sub"><td>6.1</td><td><a href="https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf#page=41">Neural Network Architectures</a></td><td class="pg">41</td><td class="pg"></td></tr>
+<tr class="sub"><td>6.2</td><td><a href="https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf#page=46">Working in Latent Space: (Variational) Autoencoders</a></td><td class="pg">46</td><td class="pg"></td></tr>
+<tr class="sub"><td>6.3</td><td><a href="https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf#page=52">Case Study: Stable Diffusion 3 and Meta Movie Gen</a></td><td class="pg">52</td><td class="pg"></td></tr>
+<tr><td>7</td><td><a href="https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf#page=54"><strong>Discrete Diffusion Models — 이산 확산과 언어 모형</strong></a></td><td class="pg">54</td><td class="pg"></td></tr>
+<tr class="sub"><td>7.1</td><td><a href="https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf#page=54">Continuous-Time Markov Chain (CTMC) Models</a></td><td class="pg">54</td><td class="pg"></td></tr>
+<tr class="sub"><td>7.2</td><td><a href="https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf#page=59">Training CTMC Models</a></td><td class="pg">59</td><td class="pg"></td></tr>
+<tr><td></td><td><a href="https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf#page=66"><strong>References — 참고문헌</strong></a></td><td class="pg">66</td><td class="pg"></td></tr>
+<tr><td>A</td><td><a href="https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf#page=70"><strong>A Reminder on Probability Theory — 확률론 복습</strong></a></td><td class="pg">70</td><td class="pg"></td></tr>
+<tr><td>B</td><td><a href="https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf#page=72"><strong>A Proof of the Fokker-Planck Equation</strong></a></td><td class="pg">72</td><td class="pg"></td></tr>
+<tr><td>C</td><td><a href="https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf#page=74"><strong>Existence and Uniqueness of Continuous-Time Markov Chains</strong></a></td><td class="pg">74</td><td class="pg"></td></tr>
+<tr><td>D</td><td><a href="https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf#page=77"><strong>Additional Perspectives on VAEs</strong></a></td><td class="pg">77</td><td class="pg"></td></tr>
+<tr><td>E</td><td><a href="https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf#page=81"><strong>A Guide to the Diffusion Model Literature</strong></a></td><td class="pg">81</td><td class="pg"></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>□ 읽기 메모</h2>
+<ul>
+<li>선학습 범위: 1회 = 1~2장 · 2회 = 3장 앞부분(3.1~3.2) · 3회 = 3장 뒷부분(3.3) · 5회 = 4장 · 6회 = 5장</li>
+<li>(편집 버튼으로 여기에 읽으면서 생긴 질문·메모를 적어 두세요)</li>
+</ul>
+</main>
+
+<section id="viewer">
+  <div class="bar"><span id="viewerLabel">원본 PDF 보기</span><a id="viewerOpen" href="https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf" target="_blank" rel="noopener">새 탭에서 열기 ↗</a></div>
+  <iframe id="pdfFrame" src="https://diffusion.csail.mit.edu/2026/docs/lecture_notes.pdf" title="MIT 6.S184 강의노트 PDF" loading="lazy"></iframe>
+</section>
+
+<button type="button" id="editFab" title="이 페이지를 보이는 그대로 편집합니다">✏️ 편집</button>
+
+<dialog id="ghDialog">
+  <form method="dialog" id="ghForm">
+    <h3>GitHub에 게시</h3>
+    <p class="hint">편집한 내용을 저장소의 파일에 바로 커밋합니다. 1~2분 뒤 모든 방문자에게 반영됩니다.</p>
+    <div class="row">
+      <label>소유자(계정)<input type="text" id="ghOwner" required></label>
+      <label>저장소<input type="text" id="ghRepo" required></label>
+    </div>
+    <div class="row">
+      <label>브랜치<input type="text" id="ghBranch" required></label>
+      <label>파일 경로<input type="text" id="ghPath" required></label>
+    </div>
+    <label>개인 액세스 토큰<input type="password" id="ghToken" required autocomplete="off" placeholder="github_pat_..."></label>
+    <p class="hint">GitHub → Settings → Developer settings → Fine-grained tokens에서 이 저장소에 대한 <b>Contents: Read and write</b> 권한만 준 토큰을 만드세요. 토큰은 api.github.com 으로만 전송됩니다.</p>
+    <label class="check"><input type="checkbox" id="ghRemember"> 이 브라우저에 토큰 기억하기 (공용 PC에서는 끄세요)</label>
+    <div class="actions">
+      <button type="button" id="ghCancel">취소</button>
+      <button type="submit" class="primary">게시</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="editor.js"></script>
+<script>
+// 차례의 제목을 누르면 아래 보기 창이 그 쪽으로 이동
+document.getElementById('doc').addEventListener('click', function (e) {
+  var a = e.target.closest('table.toc a');
+  if (!a || this.isContentEditable || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  if (window.matchMedia('(max-width: 720px)').matches) { a.target = '_blank'; a.rel = 'noopener'; return; }  // 모바일은 새 탭
+  e.preventDefault();
+  var old = document.getElementById('pdfFrame');
+  var frame = old.cloneNode(false);        // 같은 파일의 쪽만 바뀌면 다시 그리지 않는 브라우저가 있어 새로 만든다
+  frame.src = a.href;
+  frame.removeAttribute('loading');
+  old.replaceWith(frame);
+  document.getElementById('viewerOpen').href = a.href;
+  document.getElementById('viewerLabel').textContent = '원본 PDF 보기 — ' + a.textContent.trim();
+  document.getElementById('viewer').scrollIntoView({ behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
